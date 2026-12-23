@@ -1,0 +1,6 @@
+# Copy to backend.hcl (git-ignored) and fill in from aws-foundation.
+bucket         = "YOUR-TF-STATE-BUCKET"
+key            = "pm-site/terraform.tfstate" # own key, separate from the portfolio's state
+region         = "us-west-2"
+encrypt        = true
+use_lockfile   = true # S3 native locking (Terraform >= 1.10). Or use dynamodb_table = "..." if aws-foundation does.

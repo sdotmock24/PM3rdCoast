@@ -1,0 +1,4 @@
+github_repo = "sdotmock24/PM3rdCoast"
+# region           = "us-west-2"
+# domain_name      = "pm.sdotmock.com"
+# hosted_zone_name = "sdotmock.com"

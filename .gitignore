@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+.env*
+infra/.terraform/
+infra/*.tfstate*
+infra/terraform.tfvars
+infra/backend.hcl
+.DS_Store
