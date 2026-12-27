@@ -127,3 +127,10 @@ label.block { margin-bottom: 12px; }
   .column { scroll-snap-align: start; }
   .fields { grid-template-columns: 1fr; }
 }
+
+.splash {
+  min-height: 100vh; display: grid; place-content: center; gap: 12px; text-align: center; padding: 24px;
+}
+.splash h1 { margin: 0; color: var(--accent); }
+.splash p { margin: 0; color: var(--muted); }
+.splash .error { color: var(--high); background: none; border: none; }

@@ -32,6 +32,16 @@ jobs:
           role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build API bundle
+        working-directory: api
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install; fi
+          npm run build
+
       - uses: hashicorp/setup-terraform@v3
         with:
           terraform_wrapper: false
@@ -56,10 +66,8 @@ jobs:
           terraform apply -input=false -auto-approve
           echo "BUCKET=$(terraform output -raw bucket_name)" >> "$GITHUB_ENV"
           echo "DIST_ID=$(terraform output -raw distribution_id)" >> "$GITHUB_ENV"
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
+          echo "VITE_COGNITO_DOMAIN=$(terraform output -raw cognito_domain)" >> "$GITHUB_ENV"
+          echo "VITE_COGNITO_CLIENT_ID=$(terraform output -raw cognito_client_id)" >> "$GITHUB_ENV"
 
       - name: Build web
         working-directory: web

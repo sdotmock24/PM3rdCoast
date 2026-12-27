@@ -1,6 +1,8 @@
 import type { FormEvent } from "react";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { api } from "./api";
+import { api, usingMock } from "./api";
+import { AuthError } from "./api/httpApi";
+import { signOut } from "./auth";
 import { resetMockData } from "./api/mockApi";
 import { Board } from "./components/Board";
 import { TaskList } from "./components/TaskList";
@@ -9,7 +11,7 @@ import { can, type Member, type Project, type Task, type TaskPatch, type User } 
 
 type View = "board" | "list" | "mine";
 
-export default function App() {
+export default function App({ onSignedOut }: { onSignedOut: () => void }) {
   const [me, setMe] = useState<User | null>(null);
   const [users, setUsers] = useState<User[]>([]);
   const [projects, setProjects] = useState<Project[]>([]);
@@ -22,7 +24,10 @@ export default function App() {
   const [error, setError] = useState<string | null>(null);
   const [navOpen, setNavOpen] = useState(false);
 
-  const fail = (e: unknown) => setError(e instanceof Error ? e.message : String(e));
+  const fail = (e: unknown) => {
+    if (e instanceof AuthError) return onSignedOut();
+    setError(e instanceof Error ? e.message : String(e));
+  };
 
   useEffect(() => {
     Promise.all([api.currentUser(), api.listUsers(), api.listProjects()])
@@ -156,18 +161,26 @@ export default function App() {
             </ul>
           </section>
         )}
-        <p className="mock-note">
-          Mock data (saved in this browser).{" "}
-          <button
-            className="link"
-            onClick={() => {
-              resetMockData();
-              window.location.reload();
-            }}
-          >
-            Reset
-          </button>
-        </p>
+        {usingMock ? (
+          <p className="mock-note">
+            Mock data (saved in this browser).{" "}
+            <button
+              className="link"
+              onClick={() => {
+                resetMockData();
+                window.location.reload();
+              }}
+            >
+              Reset
+            </button>
+          </p>
+        ) : (
+          <p className="mock-note">
+            <button className="link" onClick={signOut}>
+              Sign out
+            </button>
+          </p>
+        )}
       </aside>
 
       <main className="main">

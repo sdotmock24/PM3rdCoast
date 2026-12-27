@@ -1,5 +1,8 @@
-import { createMockApi } from "./mockApi";
+import { authEnabled } from "../auth";
 import type { Api } from "../types";
+import { httpApi } from "./httpApi";
+import { createMockApi } from "./mockApi";
 
-// Phase 2: when VITE_API_URL is set, return an HTTP client that sends the Cognito JWT.
-export const api: Api = createMockApi();
+/** Real API when the build has Cognito config (deployed site); mock data otherwise (npm run dev). */
+export const usingMock = !authEnabled;
+export const api: Api = authEnabled ? httpApi : createMockApi();

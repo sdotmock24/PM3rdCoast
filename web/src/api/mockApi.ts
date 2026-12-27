@@ -186,14 +186,14 @@ export function createMockApi(store?: KeyValueStore, latencyMs = 120): Api {
       return wait(undefined);
     },
 
-    listComments: async (taskId) =>
+    listComments: async (_projectId, taskId) =>
       wait(
         load()
           .comments.filter((c) => c.taskId === taskId)
           .sort((a, b) => a.createdAt.localeCompare(b.createdAt)),
       ),
 
-    addComment: async (taskId, body) => {
+    addComment: async (_projectId, taskId, body) => {
       const db = load();
       const task = db.tasks.find((t) => t.id === taskId);
       if (!task) throw new Error("404: task not found");
