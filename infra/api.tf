@@ -135,7 +135,7 @@ resource "aws_iam_role" "api_lambda" {
 
 data "aws_iam_policy_document" "api_lambda" {
   statement {
-    sid     = "Table"
+    sid = "Table"
     actions = [
       "dynamodb:GetItem",
       "dynamodb:PutItem",
@@ -236,7 +236,7 @@ resource "aws_apigatewayv2_stage" "default" {
 
   access_log_settings {
     destination_arn = aws_cloudwatch_log_group.api_access.arn
-    format          = jsonencode({
+    format = jsonencode({
       requestId = "$context.requestId"
       ip        = "$context.identity.sourceIp"
       method    = "$context.httpMethod"
