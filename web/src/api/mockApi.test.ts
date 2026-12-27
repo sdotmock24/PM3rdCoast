@@ -43,9 +43,9 @@ describe("mock api", () => {
   it("stores comments in order", async () => {
     const api = createMockApi(store(), 0);
     const [t] = await api.listTasks("p-pmsite");
-    await api.addComment(t.id, "first");
-    await api.addComment(t.id, "second");
-    const cs = await api.listComments(t.id);
+    await api.addComment(t.projectId, t.id, "first");
+    await api.addComment(t.projectId, t.id, "second");
+    const cs = await api.listComments(t.projectId, t.id);
     expect(cs.map((c) => c.body)).toEqual(["first", "second"]);
   });
 });

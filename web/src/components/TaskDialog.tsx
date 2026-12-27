@@ -25,8 +25,8 @@ export function TaskDialog({ task, users, editable, onClose, onSave, onDelete }:
   const [comment, setComment] = useState("");
 
   useEffect(() => {
-    api.listComments(task.id).then(setComments).catch(() => setComments([]));
-  }, [task.id]);
+    api.listComments(task.projectId, task.id).then(setComments).catch(() => setComments([]));
+  }, [task.projectId, task.id]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
@@ -51,9 +51,13 @@ export function TaskDialog({ task, users, editable, onClose, onSave, onDelete }:
   const postComment = async (e: FormEvent) => {
     e.preventDefault();
     if (!comment.trim()) return;
-    const c = await api.addComment(task.id, comment);
-    setComments((cs) => [...cs, c]);
-    setComment("");
+    try {
+      const c = await api.addComment(task.projectId, task.id, comment);
+      setComments((cs) => [...cs, c]);
+      setComment("");
+    } catch (err) {
+      window.alert(err instanceof Error ? err.message : String(err));
+    }
   };
 
   return (

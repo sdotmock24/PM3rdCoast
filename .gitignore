@@ -3,7 +3,9 @@ dist/
 coverage/
 .env*
 infra/.terraform/
+infra/.build/
 infra/*.tfstate*
 infra/terraform.tfvars
 infra/backend.hcl
 .DS_Store
+api/dist/

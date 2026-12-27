@@ -61,7 +61,7 @@ export type TaskPatch = Partial<
   Pick<Task, "title" | "description" | "status" | "priority" | "assigneeId" | "dueDate" | "order">
 >;
 
-/** What the UI talks to. Phase 1: mock (localStorage). Phase 2: HTTP API + Cognito. */
+/** What the UI talks to: the mock (local dev) or the HTTP API behind Cognito. */
 export interface Api {
   currentUser(): Promise<User>;
   listUsers(): Promise<User[]>;
@@ -72,8 +72,8 @@ export interface Api {
   createTask(input: NewTask): Promise<Task>;
   updateTask(projectId: string, taskId: string, patch: TaskPatch): Promise<Task>;
   deleteTask(projectId: string, taskId: string): Promise<void>;
-  listComments(taskId: string): Promise<Comment[]>;
-  addComment(taskId: string, body: string): Promise<Comment>;
+  listComments(projectId: string, taskId: string): Promise<Comment[]>;
+  addComment(projectId: string, taskId: string, body: string): Promise<Comment>;
 }
 
 /** Role checks the Lambda will enforce in Phase 2; the UI uses the same rules to hide controls. */
